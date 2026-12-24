@@ -1,0 +1,5 @@
+# Lista de mudanças gerada automaticamente nas notas de release.
+changelog:
+  exclude:
+    labels:
+      - dependencies   # atualizações do Dependabot

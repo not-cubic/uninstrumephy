@@ -171,22 +171,16 @@ jobs:
           cat > notes.md <<'EOF'
           ## Como usar
 
-          1. Baixe o arquivo `.AppImage` abaixo.
-          2. Dê permissão de execução: `chmod +x Uninstrumephy-*.AppImage`
-             (ou pelas propriedades do arquivo, no gerenciador de arquivos).
-          3. Abra com um duplo clique ou `./Uninstrumephy-*.AppImage`.
+          Linux x86_64, com o FFmpeg instalado. Baixe o `.AppImage` abaixo e rode:
 
-          Para conferir o download: `sha256sum -c SHA256SUMS.txt` na pasta dos dois arquivos.
+          ```bash
+          chmod +x Uninstrumephy-*.AppImage
+          ./Uninstrumephy-*.AppImage
+          ```
 
-          **Requisitos:** Linux x86_64, o `ffmpeg` instalado (usado pelo Demucs para ler as músicas)
-          e a biblioteca do PulseAudio (`libpulse`), que já vem em qualquer desktop com som via
-          PipeWire ou PulseAudio. Veja como instalar na seção *Instalação* do README.
-          Na primeira separação, o modelo do Demucs é baixado da internet (uma vez só).
-
-          Esta versão usa o PyTorch para CPU. Para separar faixas pela GPU (NVIDIA/CUDA), rode o
-          programa a partir do código-fonte (veja o README).
-
-          Seus dados (logs, gravações e presets) ficam em `~/.local/share/uninstrumephy`.
+          - Usa só a CPU. Para GPU NVIDIA, rode pelo código-fonte (veja o README).
+          - Na primeira separação, o modelo do Demucs é baixado da internet.
+          - Para conferir o download: `sha256sum -c SHA256SUMS.txt`
           EOF
           # --notes é colocado antes das notas geradas a partir dos commits/PRs.
           args=(--repo "$GITHUB_REPOSITORY" --title "Uninstrumephy $VERSION"
